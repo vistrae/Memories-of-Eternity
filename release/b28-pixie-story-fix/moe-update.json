@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "application_id": "com.nexon.moe.global",
+  "asset_format": "unity5-global-51",
+  "channel": "stable",
+  "save_schema_version": 1,
+  "min_updater_version": 1,
+  "sequence": 28,
+  "required_client_sequence": 28,
+  "release_id": "b28-pixie-story-fix",
+  "changelog": "B28 - Pixie story completion fix\r\nPrepared December 2, 2026 (America/New_York)\r\n\r\nFix\r\n- Fixes the freeze before the result/reward screen when finishing or failing a Pixie story with recorded choices.\r\n- Offline save state, UI hydration and each episode response now use independent choice snapshots, avoiding native dictionary self-enumeration.\r\n- Previously recorded choices and episode progress are retained. Original unlock requirements, story rewards and Heart costs are unchanged.\r\n- Replay does not duplicate rewards or charge Hearts again. B27 gacha rates remain unchanged.\r\n\r\nValidation\r\n- Reproduced InvalidOperationException/out-of-sync in the published B27 story fail/replay flow.\r\n- 306 checks exercised the actual compiled B28 snapshot method, including 300 repeated native-style choice merges and legacy null-step data.\r\n- B28 in-game checks passed for a cold-start clear with existing choices, original 2100-Credit reward and 10-Heart entry, saved episode progress, replay/failure result, no duplicate rewards, no extra Hearts, and Exit.\r\n- Testing used a disposable read-only MOE-Split-Test emulator on a dedicated ADB server. No real saves or protected devices were accessed; the owned test emulator/server were stopped.\r\n- Only the story-choice copying source and build number changed versus B27. All other gameplay source files, including gacha selection, are byte-identical.\r\n\r\nUpdating\r\n- Use Update on the title screen, or the existing Android update installer for an older supported installation. Approve Android's installation prompt.\r\n- Keep the existing game and compatible resource splits installed. Do not uninstall or clear application data.\r\n- Offline play, com.nexon.moe.global identity and save schema1 are retained. Canonical and standard-SAI signing variants are provided.\r\n- The Windows updater requires an explicitly selected already-running MOE-Split-Test emulator. It never starts/restarts an emulator or automatically selects a device. Protected MOE/emulator-5556 remains rejected.\r\n- This is a base-APK update; no asset replacement or fresh full asset installation is included.\r\n",
+  "apk": {
+    "size": 70119558,
+    "sha256": "4b09666ae6362d705d80ed78d338928236eb190d97963c2df953b3b72ef0e188",
+    "url": "https://github.com/vistrae/Memories-of-Eternity/releases/download/b28-pixie-story-fix/moe-base.apk"
+  },
+  "assets": [],
+  "remove_assets": [],
+  "apk_variants": [
+    {
+      "signing_certificate_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+      "size": 70120450,
+      "sha256": "9b5655304c2de4cdf5f5206a0dc159422768b19e3c94bc0a2e4398a3c5897272",
+      "url": "https://github.com/vistrae/Memories-of-Eternity/releases/download/b28-pixie-story-fix/moe-base-sai.apk"
+    }
+  ]
+}

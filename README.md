@@ -1,6 +1,14 @@
 # Memories of Eternity Update Server
 
-## Current release: B27
+## Current release: B28
+
+Fixes a Pixie-story completion freeze before the result/reward screen. The native showroom retained story-choice dictionaries supplied by offline save hydration and episode responses. Reusing those same objects during a later completion/failure mutated a dictionary while it was being enumerated. Both boundaries now receive independent snapshots, preserving stored choices without aliasing the result screen's state.
+
+The failure was reproduced on published B27 in an isolated read-only emulator. B28 passed 306 checks against the compiled production snapshot method, including 300 repeated native-style merges. In-game testing confirmed a first clear after loading existing choices, original rewards and Heart cost, repeat/failure result handling, no duplicate replay rewards or extra Heart charges, and Exit with progress retained. The owned disposable emulator was stopped; real saves and other devices were not accessed.
+
+Only OfflineMiku story-choice packet copying and the build number changed from B27's gameplay source. Recruitment/story requirements, original story rewards, save fields, gacha rates and installed resources are retained.
+
+## Retained B27 features
 
 Mixed suit banners containing US suits now have a combined 1% random US chance. When all archived US tiers are present, the per-draw chances are US 0.85%, US+1 0.13% and US+2 0.02%. Missing tiers redistribute their share over the eligible US variants; no suit is added to a banner. US-only banners and explicit fixed-grade/featured guarantees remain intact. Existing non-US draw weighting remains unchanged.
 
@@ -22,7 +30,7 @@ B24 consolidates equivalent dormitory showroom purchase listings. All 283 archiv
 
 This release also includes the B22 changes, which were previously available only as a local playtest:
 
-- Seven beginner Draw banners (shop IDs 4–10) each allow one purchase per selected save per local calendar week, resetting Monday 00:00. Original Gem prices are retained.
+- Seven beginner Draw banners (shop IDs 4â€“10) each allow one purchase per selected save per local calendar week, resetting Monday 00:00. Original Gem prices are retained.
 - Three other supported paid suit-draw banners rotate every 30 minutes using persistent per-save selections. Reopening the shop or restarting does not reroll them. Friendship single/ten draws (IDs 13/14) remain permanently available outside those three slots at their original CP prices.
 - AP cap 60, regenerating 1 AP every 15 minutes. BP cap 20, regenerating 1 BP every 15 minutes. Manual content retains 0 AP/0 BP costs; eligible Auto Clear consumes BP.
 - The seven Gem bundles grant 10/50/160/330/560/850/1200 Gems for 5/10/20/30/40/50/60 AP respectively.
@@ -42,7 +50,7 @@ Update checks are optional. Offline play remains available. The installer may ne
 
 ## Windows playtest
 
-Download **MOE-Windows-Updater-B27.zip** and extract it into the Windows launcher folder. Keep the installed game, local saves and compatible resource splits. Start your dedicated **MOE-Split-Test** emulator yourself, then explicitly supply its serial and the ADB path; for example, `Launch-MOE.cmd -Serial emulator-5560 -AdbPath "C:\Android\platform-tools\adb.exe"`. Use the actual serial of your running test emulator; the example is not selected automatically.
+Download **MOE-Windows-Updater-B28.zip** and extract it into the Windows launcher folder. Keep the installed game, local saves and compatible resource splits. Start your dedicated **MOE-Split-Test** emulator yourself, then explicitly supply its serial and the ADB path; for example, `Launch-MOE.cmd -Serial emulator-5560 -AdbPath "C:\Android\platform-tools\adb.exe"`. Use the actual serial of your running test emulator; the example is not selected automatically.
 
 To check or download an update without accessing a device, run `powershell -File .\Update-MOE.ps1 -Mode Check` (add `-AcceptUpdate` to accept a download). To apply it, use `powershell -File .\Update-MOE.ps1 -Mode Update -Serial <your-test-serial> -AdbPath <your-adb-path>`; rollback uses `-Mode Rollback` with the same explicit target. Updates and rollback require root access already active. Default caches/backups are separated by serial, and rollback rejects a backup for another target.
 
@@ -56,4 +64,4 @@ The canonical game certificate is `2c616f46dd007026571ba37ca5dfd291dd2ad36cd9aee
 
 ## Publishing
 
-`release/build-release.py` reconstructs the already-signed B27 canonical APK from the pinned public B21 canonical APK using verified delta chunks, reconstructs the matching SAI variant, verifies the signed manifest, and builds the deterministic Windows ZIP. The repository stores bounded text transfer chunks and public updater sources; it does not contain private signing keys, local saves or the original asset archive. Existing release tags and files are retained.
+`release/build-release.py` reconstructs the already-signed B28 canonical APK from the pinned public B21 canonical APK using verified delta chunks, reconstructs the matching SAI variant, verifies the signed manifest, and builds the deterministic Windows ZIP. The repository stores bounded text transfer chunks and public updater sources; it does not contain private signing keys, local saves or the original asset archive. Existing release tags and files are retained.

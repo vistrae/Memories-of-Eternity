@@ -1,0 +1,22 @@
+B28 - Pixie story completion fix
+Prepared December 2, 2026 (America/New_York)
+
+Fix
+- Fixes the freeze before the result/reward screen when finishing or failing a Pixie story with recorded choices.
+- Offline save state, UI hydration and each episode response now use independent choice snapshots, avoiding native dictionary self-enumeration.
+- Previously recorded choices and episode progress are retained. Original unlock requirements, story rewards and Heart costs are unchanged.
+- Replay does not duplicate rewards or charge Hearts again. B27 gacha rates remain unchanged.
+
+Validation
+- Reproduced InvalidOperationException/out-of-sync in the published B27 story fail/replay flow.
+- 306 checks exercised the actual compiled B28 snapshot method, including 300 repeated native-style choice merges and legacy null-step data.
+- B28 in-game checks passed for a cold-start clear with existing choices, original 2100-Credit reward and 10-Heart entry, saved episode progress, replay/failure result, no duplicate rewards, no extra Hearts, and Exit.
+- Testing used a disposable read-only MOE-Split-Test emulator on a dedicated ADB server. No real saves or protected devices were accessed; the owned test emulator/server were stopped.
+- Only the story-choice copying source and build number changed versus B27. All other gameplay source files, including gacha selection, are byte-identical.
+
+Updating
+- Use Update on the title screen, or the existing Android update installer for an older supported installation. Approve Android's installation prompt.
+- Keep the existing game and compatible resource splits installed. Do not uninstall or clear application data.
+- Offline play, com.nexon.moe.global identity and save schema1 are retained. Canonical and standard-SAI signing variants are provided.
+- The Windows updater requires an explicitly selected already-running MOE-Split-Test emulator. It never starts/restarts an emulator or automatically selects a device. Protected MOE/emulator-5556 remains rejected.
+- This is a base-APK update; no asset replacement or fresh full asset installation is included.

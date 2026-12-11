@@ -1,14 +1,16 @@
 # Memories of Eternity Update Server
 
-## Current release: B29
+## Current release: B30
 
-Fixes the Operation purchase Yes button, which previously sent an unhandled request. Purchases charge the native displayed Gem price, preserve prerequisite conditions, and save ownership per selected save. Repeated confirmations do not charge again; failed persistence rolls back the debit and ownership.
+Implements offline Operation battle starts, enemy drop tracking, clear rewards, failure/give-up/retry and saved progression. All 14 supported Operations (68 missions) use their archived maps, Credit/Pixie rewards and mission order. Purchased access, recruitment prerequisites and final-mission gates are retained. Manual entry costs remain 0 AP/0 BP. The Miku event Operation remains free and available offline.
 
-34 in-game diagnostic checks passed. The production Yes button purchased Operation Pixie Academy for 250 Gems (24,910 to 24,660), opened its unlocked mission list, and retained ownership and balance after a cold restart. Testing used an isolated read-only guest; no real player saves were modified.
+852 in-game diagnostic assertions passed across all 68 missions, including installed map bundles, original rewards, native progress packets, reload/save isolation, locks, failed persistence rollback, and duplicate/stale result rejection. Test fixtures are isolated from real saves. Production normal/preset battle entry, real combat/drop recording and give-up were checked. A controlled diagnostic victory verified native results, the original 27,400-Credit award and Exit; this is not a natural full-mission playthrough. The test trigger is excluded from the release APK.
 
-**Scope: this release fixes purchase and saved access. Operation battle start/end handling remains unimplemented, so Operation battles are not yet playable.**
+Four additional archived Operations (14-17) have no scheduler rows and refer to absent playable Pixies 50-53. Their 20 incomplete missions remain hidden and cannot be purchased. No replacement Pixies or fixed rewards are invented. Enemy drops use the existing replacement offline pools because original server-only drop probabilities are not archived.
 
-Offline play and existing saves are retained. Canonical and standard-SAI signing variants are provided. This is a base-APK update using existing compatible resource splits.
+B29's purchase confirmation fix is retained: the native displayed Gem price is charged once, ownership persists per save, and repeated confirmations do not charge again.
+
+Offline play, existing saves, B28 story fixes and B27 gacha rates are retained. Canonical and standard-SAI signing variants are provided. This is a base-APK update using existing compatible resource splits.
 
 ## Retained B28 story fix
 
@@ -40,7 +42,7 @@ B24 consolidates equivalent dormitory showroom purchase listings. All 283 archiv
 
 This release also includes the B22 changes, which were previously available only as a local playtest:
 
-- Seven beginner Draw banners (shop IDs 4â€“10) each allow one purchase per selected save per local calendar week, resetting Monday 00:00. Original Gem prices are retained.
+- Seven beginner Draw banners (shop IDs 4Ã¢â‚¬â€œ10) each allow one purchase per selected save per local calendar week, resetting Monday 00:00. Original Gem prices are retained.
 - Three other supported paid suit-draw banners rotate every 30 minutes using persistent per-save selections. Reopening the shop or restarting does not reroll them. Friendship single/ten draws (IDs 13/14) remain permanently available outside those three slots at their original CP prices.
 - AP cap 60, regenerating 1 AP every 15 minutes. BP cap 20, regenerating 1 BP every 15 minutes. Manual content retains 0 AP/0 BP costs; eligible Auto Clear consumes BP.
 - The seven Gem bundles grant 10/50/160/330/560/850/1200 Gems for 5/10/20/30/40/50/60 AP respectively.

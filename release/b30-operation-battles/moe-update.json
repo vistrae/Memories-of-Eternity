@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "application_id": "com.nexon.moe.global",
+  "asset_format": "unity5-global-51",
+  "channel": "stable",
+  "save_schema_version": 1,
+  "min_updater_version": 1,
+  "sequence": 30,
+  "required_client_sequence": 30,
+  "release_id": "b30-operation-battles",
+  "changelog": "B30 - Offline Operation battles\r\nPrepared December 10, 2026\r\n\r\nImplemented\r\n- Start, enemy reward tracking, clear, failure/give-up and retry packets for Operation battles.\r\n- Native team selection, archived preset squads, map/story loading, result screens and mission-list progression.\r\n- 14 supported Operations with 68 missions, including the free Miku event Operation.\r\n- Archived Credit and Pixie rewards, once per mission. Recruited Pixies receive their configured starter suits; already-owned Pixies are not duplicated.\r\n- Original purchase/recruitment prerequisites, sub-mission order and final mission gates.\r\n- Saved mission clears and ownership isolated to each selected local save.\r\n- 0 AP and 0 BP entry cost. Existing team cost, manual battle settings and offline helper policy retained.\r\n- Enemy drops use the same documented replacement offline pools as other restored modes; former server-only drop probabilities are not in the archive.\r\n- Reject duplicate/stale completion and malformed start requests; roll back rewards and progress on persistence failure.\r\n- The existing limited-content policy is applied to the Miku Operation's scheduler, keeping it free and available offline.\r\n\r\nArchive limitations\r\nOperations 14-17 contain 20 mission definitions but have no scheduler listings and reference absent playable Pixies 50-53. They remain hidden and cannot be purchased. No substitute Pixies or rewards are invented.\r\n\r\nValidation\r\n852 in-game diagnostic assertions passed across all 68 supported missions, including map bundle availability, archived rewards, native progress packets, reload/slot isolation, failure/retry, prerequisite/final locks, stale/duplicate rejection and save rollback.\r\nThe production playtest uses a disposable read-only emulator with a dedicated ADB server. Real player saves and original archived files are not modified.\r\n\r\nRetained\r\nB29 purchases, B28 story completion fix, B27 gacha rates, existing economy and save schema 1 are retained.\r\n\r\nUpdating\r\nUse Update on the title screen or the existing Android update installer. Keep the game and compatible resource splits installed. Do not uninstall or clear application data. Offline play and existing saves are retained.\r\n\r\nNative UI validation\r\nProduction normal-team and event-preset battle launches passed. Real manual combat, reinforcements and enemy drop recording ran without Operation exceptions. Native give-up returned without a clear reward.\r\nA manually signalled diagnostic victory exercised the original native completion/result/Exit flow: 27,400 Credits were shown and saved (182,290 to 209,690), mission 101 became cleared, and the next mission unlocked. This was a controlled result-flow test, not a natural full-mission victory. Its driver is excluded from the release APK.\r\n",
+  "apk": {
+    "size": 70124512,
+    "sha256": "1441be4c215f099aac88ef8dcdcb4d135aa89cb7f2a6c6df67627f69dd011a83",
+    "url": "https://github.com/vistrae/Memories-of-Eternity/releases/download/b30-operation-battles/moe-base.apk"
+  },
+  "assets": [],
+  "remove_assets": [],
+  "apk_variants": [
+    {
+      "signing_certificate_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+      "size": 70125401,
+      "sha256": "664f63953640b0239caa3ba11e0d3b67e0e3c5ed14359137c4a35f423275f902",
+      "url": "https://github.com/vistrae/Memories-of-Eternity/releases/download/b30-operation-battles/moe-base-sai.apk"
+    }
+  ]
+}

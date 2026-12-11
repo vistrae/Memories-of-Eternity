@@ -1,0 +1,31 @@
+B30 - Offline Operation battles
+Prepared December 10, 2026
+
+Implemented
+- Start, enemy reward tracking, clear, failure/give-up and retry packets for Operation battles.
+- Native team selection, archived preset squads, map/story loading, result screens and mission-list progression.
+- 14 supported Operations with 68 missions, including the free Miku event Operation.
+- Archived Credit and Pixie rewards, once per mission. Recruited Pixies receive their configured starter suits; already-owned Pixies are not duplicated.
+- Original purchase/recruitment prerequisites, sub-mission order and final mission gates.
+- Saved mission clears and ownership isolated to each selected local save.
+- 0 AP and 0 BP entry cost. Existing team cost, manual battle settings and offline helper policy retained.
+- Enemy drops use the same documented replacement offline pools as other restored modes; former server-only drop probabilities are not in the archive.
+- Reject duplicate/stale completion and malformed start requests; roll back rewards and progress on persistence failure.
+- The existing limited-content policy is applied to the Miku Operation's scheduler, keeping it free and available offline.
+
+Archive limitations
+Operations 14-17 contain 20 mission definitions but have no scheduler listings and reference absent playable Pixies 50-53. They remain hidden and cannot be purchased. No substitute Pixies or rewards are invented.
+
+Validation
+852 in-game diagnostic assertions passed across all 68 supported missions, including map bundle availability, archived rewards, native progress packets, reload/slot isolation, failure/retry, prerequisite/final locks, stale/duplicate rejection and save rollback.
+The production playtest uses a disposable read-only emulator with a dedicated ADB server. Real player saves and original archived files are not modified.
+
+Retained
+B29 purchases, B28 story completion fix, B27 gacha rates, existing economy and save schema 1 are retained.
+
+Updating
+Use Update on the title screen or the existing Android update installer. Keep the game and compatible resource splits installed. Do not uninstall or clear application data. Offline play and existing saves are retained.
+
+Native UI validation
+Production normal-team and event-preset battle launches passed. Real manual combat, reinforcements and enemy drop recording ran without Operation exceptions. Native give-up returned without a clear reward.
+A manually signalled diagnostic victory exercised the original native completion/result/Exit flow: 27,400 Credits were shown and saved (182,290 to 209,690), mission 101 became cleared, and the next mission unlocked. This was a controlled result-flow test, not a natural full-mission victory. Its driver is excluded from the release APK.

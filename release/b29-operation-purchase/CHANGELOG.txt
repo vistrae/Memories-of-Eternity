@@ -1,0 +1,30 @@
+B29 - Operation purchase confirmation fix
+Prepared December 10, 2026
+
+Problem
+The original Yes callback sends OperationBuy, which the offline dispatcher previously ignored.
+
+Changes
+- Handle OperationBuy and return the original typed response so the native card/mission view refreshes.
+- Charge the same Gem amount shown by the native confirmation, including its live-event price calculation.
+- Preserve original operation availability and prerequisite conditions.
+- Store ownership per scheduler in the selected local save; restore it on login and keep slots independent.
+- Treat repeated confirmation as already owned, without another charge.
+- Reject malformed, unavailable, locked and unaffordable purchases with visible feedback.
+- Roll back purchase and Gem debit when persistence fails.
+- Retain B28 story fix and all other gameplay source.
+
+Validation
+34 in-game diagnostic checks passed on an isolated read-only Android emulator, using the real request dispatcher and native ownership packet consumer.
+Production APK signature and archive entries verified. No original assets or real player saves modified.
+
+Scope
+This change addresses buying and retaining operation access. Operation battle start/end handlers are still absent from the offline client and are not implemented by this purchase fix.
+
+Publication
+B29 release prepared for publication to the stable GitHub update channel.
+
+Production UI verified: Yes charged 250 Gems (24,910 to 24,660), opened the unlocked mission list, and retained the unlock and balance after a cold restart. Owned read-only QA emulator stopped.
+
+Updating
+Use Update on the title screen or the existing Android update installer. Keep the game and resource splits installed; do not uninstall or clear application data. Offline play and save schema 1 are retained.

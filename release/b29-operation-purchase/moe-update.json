@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "application_id": "com.nexon.moe.global",
+  "asset_format": "unity5-global-51",
+  "channel": "stable",
+  "save_schema_version": 1,
+  "min_updater_version": 1,
+  "sequence": 29,
+  "required_client_sequence": 29,
+  "release_id": "b29-operation-purchase",
+  "changelog": "B29 - Operation purchase confirmation fix\r\nPrepared December 10, 2026\r\n\r\nProblem\r\nThe original Yes callback sends OperationBuy, which the offline dispatcher previously ignored.\r\n\r\nChanges\r\n- Handle OperationBuy and return the original typed response so the native card/mission view refreshes.\r\n- Charge the same Gem amount shown by the native confirmation, including its live-event price calculation.\r\n- Preserve original operation availability and prerequisite conditions.\r\n- Store ownership per scheduler in the selected local save; restore it on login and keep slots independent.\r\n- Treat repeated confirmation as already owned, without another charge.\r\n- Reject malformed, unavailable, locked and unaffordable purchases with visible feedback.\r\n- Roll back purchase and Gem debit when persistence fails.\r\n- Retain B28 story fix and all other gameplay source.\r\n\r\nValidation\r\n34 in-game diagnostic checks passed on an isolated read-only Android emulator, using the real request dispatcher and native ownership packet consumer.\r\nProduction APK signature and archive entries verified. No original assets or real player saves modified.\r\n\r\nScope\r\nThis change addresses buying and retaining operation access. Operation battle start/end handlers are still absent from the offline client and are not implemented by this purchase fix.\r\n\r\nPublication\r\nB29 release prepared for publication to the stable GitHub update channel.\r\n\r\nProduction UI verified: Yes charged 250 Gems (24,910 to 24,660), opened the unlocked mission list, and retained the unlock and balance after a cold restart. Owned read-only QA emulator stopped.\r\n\r\nUpdating\r\nUse Update on the title screen or the existing Android update installer. Keep the game and resource splits installed; do not uninstall or clear application data. Offline play and save schema 1 are retained.\r\n",
+  "apk": {
+    "size": 70120488,
+    "sha256": "ac642986f1357582c4c9aee7d84982e8b6800bb92ab4e757324339cd80d329fc",
+    "url": "https://github.com/vistrae/Memories-of-Eternity/releases/download/b29-operation-purchase/moe-base.apk"
+  },
+  "assets": [],
+  "remove_assets": [],
+  "apk_variants": [
+    {
+      "signing_certificate_sha256": "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+      "size": 70121380,
+      "sha256": "9128d098161e257da9f7859f25da08a0e071542c375ad41f21d9e75bee2d02e0",
+      "url": "https://github.com/vistrae/Memories-of-Eternity/releases/download/b29-operation-purchase/moe-base-sai.apk"
+    }
+  ]
+}

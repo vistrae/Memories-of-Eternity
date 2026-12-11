@@ -1,6 +1,16 @@
 # Memories of Eternity Update Server
 
-## Current release: B28
+## Current release: B29
+
+Fixes the Operation purchase Yes button, which previously sent an unhandled request. Purchases charge the native displayed Gem price, preserve prerequisite conditions, and save ownership per selected save. Repeated confirmations do not charge again; failed persistence rolls back the debit and ownership.
+
+34 in-game diagnostic checks passed. The production Yes button purchased Operation Pixie Academy for 250 Gems (24,910 to 24,660), opened its unlocked mission list, and retained ownership and balance after a cold restart. Testing used an isolated read-only guest; no real player saves were modified.
+
+**Scope: this release fixes purchase and saved access. Operation battle start/end handling remains unimplemented, so Operation battles are not yet playable.**
+
+Offline play and existing saves are retained. Canonical and standard-SAI signing variants are provided. This is a base-APK update using existing compatible resource splits.
+
+## Retained B28 story fix
 
 Fixes a Pixie-story completion freeze before the result/reward screen. The native showroom retained story-choice dictionaries supplied by offline save hydration and episode responses. Reusing those same objects during a later completion/failure mutated a dictionary while it was being enumerated. Both boundaries now receive independent snapshots, preserving stored choices without aliasing the result screen's state.
 
